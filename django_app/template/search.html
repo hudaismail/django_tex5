@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Search</title>
+</head>
+<body>
+{% if searched %}
+
+
+<h1>You search for  {{searched}}</h1>
+
+<br>
+
+{% for product in product %}
+
+<a href="#">
+    <img src=" {{product.img.url}}" width="150px" height="150px"><br><br>
+    {{product.desc}}  {{product.price}} LE</a><br>
+{% endfor %}
+
+{% else %}
+
+<h1>Hey! You forgot to search for...........</h1>
+
+{% endif %}
+
+
+
+</body>
+</html>

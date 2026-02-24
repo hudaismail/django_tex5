@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Textile5</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?200 14520">
+		<link rel="icon" type="image/x-icon" href="static/image/KAlogo-05.png">
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+
+	<script src="https://code.jquery.com/jquery-3.4.1.slim.min.js" integrity="sha384-J6qa4849blE2+poT4WnyKhv5vZF5SrPo0iEjwBvKU7imGFAV0wwj1yYfoRSJoZ+n" crossorigin="anonymous"></script>
+
+	<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous"></script>
+
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+	<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous"></script>
+
+	<script src="https://www.paypal.com/sdk/js?client-id=sb&currency=USD"></script>
+	<script type="text/javascript">
+	<!--------first----------->
+		var user = '{{request.user}}'
+
+	<!--------second update button----------->
+	function getToken(name) {
+    var cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+        var cookies = document.cookie.split(';');
+        for (var i = 0; i < cookies.length; i++) {
+            var cookie = cookies[i].trim();
+            // Does this cookie string begin with the name we want?
+            if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                break;
+            }
+        }
+    }
+    return cookieValue;
+}
+var csrftoken = getToken('csrftoken');
+
+
+<!--------third----------->
+
+function getCookie(name){
+	var cookieArr = document.cookie.split(";");
+
+	for(var i=0; i<cookieArr.length;i++){
+		var cookiePair = cookieArr[i].split("=");
+
+		if(name == cookiePair[0].trim()){
+			return decodeURIComponent(cookiePair[i]);
+		}
+	}
+	return null;
+}
+
+
+	var cart=JSON.parse(getCookie("cart"))
+
+	if(cart == undefined){
+		cart = {}
+		console.log('cart was created!')
+		document.cookie = 'cart=' + JSON.stringify(cart)+ ";domain=;path=/"
+	}
+	console.log('cart:',cart)
+
+</script>
+</head>
+<body>
+<div class="scroll-top">^</div>
+
+<div class="container">
+
+	{% block nav %}
+		<nav>
+
+    <div class="logo"><img src="{% static 'image/KAlogo-05.png' %}" width="150" height="150"></div>
+			<div class="menu">
+				<a href="home">Home</a>
+				<a href="about">About</a>
+                <a href="contact">Contact</a>
+
+				<div class="dropdown">
+    				<button class="dropbtn">Category <i class="fa fa-caret-down"></i></button>
+  				  <div class="dropdown-content">
+  					<a href="{% url 'index' %}">All Products</a>
+					<a href="{% url 'category' 'elevated striped cotton' %}">elevated striped cotton</a>
+					<a href="{% url 'category' 'pattern' %}">pattern</a>
+				    <a href="{% url 'category' 'wool' %}">wool</a>
+				    <a href="{% url 'category' 'linen' %}">linen</a>
+                    <a href="{% url 'category' 'chambrary' %}">chambrary</a>
+                    <a href="{% url 'category' 'flannel' %}">flannel</a>
+                    <a href="{% url 'category' 'corduory' %}">corduory</a>
+                    <a href="{% url 'category' 'poplin' %}">poplin</a>
+				  </div>
+				</div>
+
+
+				{% if user.is_authenticated %}
+        		Hello : {{user.first_name}}
+				<a href="account/logout">Logout</a>
+				{% else %}
+				<a href="account/login">Sign in</a>
+				<a href="account/register">Sign up</a>
+				{% endif %}
+			</div>
+
+			<div class="icon">
+                <img src="{% static 'image/menu.png' %}" width="50px" height="50px">
+            </div>
+		</nav>
+	</div>
+
+{% endblock %}
+
+{% block nav1 %}
+
+	<div class="nav1">
+		<div class="cart">
+			<a href="cart"><i class="fa fa-shopping-cart" aria-hidden="true"></i><span>{{cartItems}}</span></a>
+		</div>
+		{% if messages %}
+		{% for message in messages %}
+		<div class="alert alert-{{ message.tags }}">
+			{{message}}
+		</div>
+		{% endfor %}
+		{% endif %}
+
+		<div class="search">
+			<form class="form-search" method="POST" action="{% url 'search' %}">
+				{% csrf_token %}
+            <input type="search" name="searched" placeholder="search....">
+			<a href="search"><button type="submit">Search</button></a>
+		</form>
+
+		</div>
+	</div>
+{% endblock %}
+
+{% block main %}
+<main>
+	<div class="main">
+
+    <div class="slider">
+        <div class="slides">
+            <div class="slide"><img src="/static/image/stripes.jpg" alt="Image 1"></div>
+			<div class="slide"><img src="/static/image/stripes-pattern1.jpg" alt="Image 1"></div>
+            <div class="slide"><img src="/static/image/shirt heigh.jpg" alt="Image 2"></div>
+            <div class="slide"><img src="/static/image/OIP.jpeg" alt="Image 3"></div>
+			<div class="slide"><img src="/static/image/men shirt4.jpeg" alt="Image 2"></div>
+        </div>
+        <div class="navigation">
+            <button class="prev">❮</button>
+            <button class="next">❯</button>
+        </div>
+    </div>
+
+
+	<div class="container1">
+	<div class="row">
+        {% for duct in ducts %}
+	<div class="column">
+
+			<div class="img"><img src="{{duct.img.url}}" alt=""></div>
+            <h2>{{duct.name}}</h2>
+			<h2>{{duct.desc}}</h2>
+			<h2>{{duct.price}}</h2>
+
+
+			ID:{{duct.id}}
+			{% if duct.offer %}
+			<h2 style=""><strike>LE  {{duct.price}}</strike>
+				LE  {{duct.sale_price}}  Now</h2>
+
+		<h2 style="background:#80A3BD;color:white;"><center>* sale !!!! *</center></h2>
+
+			{% endif %}
+
+
+
+
+			<div class="quantity">
+				<button data-product="{{duct.id}}" data-action="add" class="btn btn-outline-secondary add-btn update-cart"><i class="fa fa-shopping-cart" aria-hidden="true" style="font-size:24px;color:green;"></i></button>
+				<button data-product="{{duct.id}}" data-action="remove" class="btn btn-outline-secondary chg-quantity update-cart"><i class="fa fa-trash" aria-hidden="true" style="font-size:24px;"></i></button>
+
+			</div>
+
+	</div>
+
+	{% endfor %}
+
+	</div>
+</div>
+
+	</div>
+
+</main>
+{% endblock %}
+
+{% block footer %}
+<footer>
+		<div class="foot">
+			<div class="footleft">
+				<h3 style="color:white;">Company</h3>
+				<p style="color:white;">Professional Quality Control and Sales Team.<br>
+				A Team One Mind,Expressing New Thinking and High Efficiency.<br>
+				since 2011 .</p>
+			</div>
+			<div class="footcenter">
+				<a href="https://www.google.com/maps/place/30%C2%B002'53.2%22N+31%C2%B019'06.4%22E/@30.0451087,31.3197917,17z/data=!4m4!3m3!8m2!3d30.0481026!4d31.3184504?entry=ttu"><i class="fa fa-map-marker" aria-hidden="true"></i>  Nasr City 3 st Stadium west Six District</a><br><br>
+				<i class="fa fa-clock-o" aria-hidden="true">  Open from 8 am to 8pm </i><br><br>
+				<i class="fa fa-envelope" aria-hidden="true">   engmahmoudeldawlia@gmail.com</i><br><br>
+				<i class="fa fa-phone" aria-hidden="true">  01060911212</i>
+
+			</div>
+			<div class="footright">
+				<div class="social-links">
+
+					<a href="" target="_blank"><i class="fa fa-facebook"></i></a>
+					<a href=""><i class="fa fa-instagram"></i></a>
+					<a href="" target="_blank"><i class="fa fa-youtube-play"></i></a>
+                    <p>Welcome To Our Company!  We Provide The Best.</p>
+
+				</div>
+
+			</div>
+		</div>
+</footer>
+{% endblock %}
+
+
+<script src="{% static 'js/main.js' %}?200 5055"></script>
+<script>
+	let currentSlide = 0;
+
+function showSlide(index) {
+    const slides = document.querySelector('.slides');
+    const totalSlides = document.querySelectorAll('.slide').length;
+    if (index >= totalSlides) {
+        currentSlide = 0;
+    } else if (index < 0) {
+        currentSlide = totalSlides - 1;
+    } else {
+        currentSlide = index;
+    }
+    slides.style.transform = `translateX(-${currentSlide * 100}%)`;
+}
+
+function changeSlide(direction) {
+    showSlide(currentSlide + direction);
+}
+
+document.querySelector('.prev').addEventListener('click', () => changeSlide(-1));
+document.querySelector('.next').addEventListener('click', () => changeSlide(1));
+
+</script>
+
+
+</body>
+</html>
+

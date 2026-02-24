@@ -1,0 +1,40 @@
+{% extends 'index.html' %}
+
+{% load static %}
+
+{% block nav %}
+ <div class="logo"><img src="{% static 'image/KAlogo-05.png' %}"></div>
+{% endblock %}
+
+
+{% block nav1 %}
+{% endblock %}
+{% block main %}
+<div class="form">
+    <form action="login" method="post">
+        {% csrf_token %}
+        <div class="input">
+        <input type="text" name="username" placeholder="username"><br><br>
+        <input type="password" name="password" placeholder="password"><br><br>
+        <input type="Submit" class="submit">
+            </div>
+    </form>
+    <div><br><br>
+    {% for message in messages %}
+        <h3>{{message}}</h3>
+    {% endfor %}
+    </div><br><br><br>
+    <div>
+        <a style="color:#111;font-size:16px;"    href="{% url 'register' %}">Not a Member....Register</a><br><br>
+        <a style="color:blue;font-size:16px;"  href="{% url 'reset_password' %}">Forgot Password</a>
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block content %}
+{% endblock %}
+
+
+

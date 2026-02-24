@@ -1,0 +1,82 @@
+{% extends 'index.html' %}
+{% block title %}Category{% endblock %}
+
+{% block content %}
+{% endblock %}
+
+{% block nav %}
+{% endblock %}
+
+
+
+
+{% block main %}
+    <h1>{{Category}}</h1>
+
+
+
+	<div class="container1">
+	<div class="row">
+        {% for duct in ducts %}
+	<div class="column">
+		<div class="frame">
+			<div class="img"><img src="{{duct.img.url}}" alt=""></div>
+            <div class="cont"><h2>{{duct.name}}</h2>
+			<h2>{{duct.desc}}</h2>
+			<h2>{{duct.price}}</h2>
+
+			ID:{{duct.id}}
+			{% if duct.offer %}
+			<h2><strike>LE  {{duct.price}}</strike>
+				LE  {{duct.sale_price}}  Now</h2>
+
+			<h2 style="background:#80A3BD;color:white">* sale !!!! *</h2>
+
+			{% endif %}
+
+			</div>
+
+			<div class="quantity">
+			<button data-product="{{duct.id}}" data-action="add" class="btn btn-outline-secondary add-btn update-cart"><i class="fa fa-shopping-cart" aria-hidden="true" style="font-size:24px;color:green;"></i></button>
+			<button data-product="{{duct.id}}" data-action="remove" class="btn btn-outline-secondary chg-quantity update-cart"><i class="fa fa-trash" aria-hidden="true" style="font-size:24px;"></i></button>
+
+		</div>
+
+{% endfor %}
+		</div>
+	</div>
+
+
+
+	</div>
+</div>
+
+<script>
+var updateButtons = document.getElementsByClassName('update-cart')
+
+	for(var i=0; i<updateButtons.length; i++){
+	   updateButtons[i].addEventListener('click', function(){
+		   var productId = this.dataset.product
+		   var action = this.dataset.action
+		   console.log('productId:',productId, 'action:', action )
+
+		   console.log('USER:', user)
+
+			if(user ==='AnonymousUser'){
+				addCookieItem(productId, action)
+			}else{
+				updateUserOrder(productId, action)
+
+			}
+
+	   })
+	}
+
+
+
+</script>
+
+
+{% endblock %}
+{% block footer %}
+{% endblock %}
